@@ -1,0 +1,9 @@
+{
+  "name": "generador-hooks-pao-digital",
+  "version": "1.0.0",
+  "description": "Generador de Hooks para creadoras de contenido — Pao Digital",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.1"
+  }
+}
