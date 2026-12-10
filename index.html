@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Generador de Hooks · Pao Digital</title>
+<meta name="description" content="Pegá un guión y recibí el mejor hook con el método Pao Digital — estructura de 3 beats que detiene el scroll.">
+
+<meta property="og:title" content="Generador de Hooks · Pao Digital">
+<meta property="og:description" content="El hook es lo último que se afina. Pegá tu guión y recibí el mejor hook con mi método.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap">
+
+<style>
+  :root {
+    --cream:         #FFF9E7;
+    --cream-sunk:    #FBF2D4;
+    --paper:         #FFFEF8;
+    --purple-deep:   #5F3073;
+    --purple-mid:    #A76FBF;
+    --purple-soft:   #DCBBF2;
+    --purple-tint:   #F3E6FB;
+    --green-deep:    #485940;
+    --green-lime:    #8DA633;
+    --green-lime-dk: #6E851F;
+    --ink:           #1E1A1C;
+    --rule:          #E5D8EE;
+    --f-display: 'Fraunces', 'Playfair Display', ui-serif, Georgia, serif;
+    --f-body:    'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--cream);
+    color: var(--green-deep);
+    font-family: var(--f-body);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  ::selection { background: var(--purple-soft); color: var(--purple-deep); }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-inline: 20px;
+    padding-block: 48px 72px;
+  }
+  @media (min-width: 700px) { .wrap { padding-inline: 32px; padding-block: 72px 96px; } }
+
+  .eyebrow-row { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .mark {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--green-lime);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--green-lime) 20%, transparent);
+    flex-shrink: 0;
+  }
+  .eyebrow {
+    font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em;
+    font-size: 0.72rem; color: var(--green-deep); margin: 0;
+  }
+  h1 {
+    font-family: var(--f-display); font-weight: 500;
+    font-size: clamp(2.6rem, 8.5vw, 4.6rem);
+    line-height: 1; letter-spacing: -0.025em;
+    color: var(--purple-deep);
+    margin: 0 0 26px;
+    text-wrap: balance;
+  }
+  h1 em { font-style: italic; font-weight: 500; color: var(--purple-deep); }
+  .lede {
+    font-size: 1.08rem; color: var(--green-deep);
+    max-width: 54ch; margin: 0 0 56px;
+    text-wrap: pretty;
+  }
+  .lede strong { color: var(--purple-deep); font-weight: 700; }
+
+  form { display: flex; flex-direction: column; gap: 28px; }
+  .field > label {
+    display: flex; align-items: baseline; gap: 10px;
+    font-weight: 700; color: var(--purple-deep);
+    font-size: 0.95rem; margin-bottom: 4px; letter-spacing: -0.01em;
+  }
+  .field > label .optional {
+    font-weight: 500; font-size: 0.78rem;
+    color: var(--green-deep); opacity: 0.65;
+    text-transform: lowercase; letter-spacing: 0.02em;
+  }
+  .field .hint {
+    display: block; color: var(--green-deep); opacity: 0.72;
+    font-size: 0.88rem; margin-bottom: 10px; line-height: 1.5;
+  }
+  textarea {
+    width: 100%; min-width: 0;
+    font-family: var(--f-body); font-size: 1rem; line-height: 1.55;
+    color: var(--ink); background: var(--paper);
+    border: 1.5px solid var(--purple-soft);
+    border-radius: 14px; padding: 14px 16px;
+    resize: vertical; outline: none;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  textarea:focus {
+    border-color: var(--purple-mid);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--purple-mid) 20%, transparent);
+  }
+  textarea::placeholder { color: var(--green-deep); opacity: 0.42; }
+  textarea.big { min-height: 180px; }
+  textarea.med { min-height: 92px; }
+
+  .cta {
+    appearance: none; border: none;
+    background: var(--green-lime); color: #FFFEF8;
+    font-family: var(--f-body); font-weight: 700;
+    font-size: 1.02rem; letter-spacing: -0.01em;
+    padding: 18px 28px; border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.1s ease, background 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: 0 2px 0 var(--green-lime-dk);
+    align-self: flex-start; min-width: 220px;
+  }
+  .cta:hover:not(:disabled) { background: var(--green-lime-dk); }
+  .cta:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 var(--green-lime-dk); }
+  .cta:disabled { opacity: 0.55; cursor: not-allowed; }
+  .cta:focus-visible { outline: 3px solid var(--purple-mid); outline-offset: 3px; }
+
+  .error {
+    display: none;
+    background: color-mix(in oklab, var(--purple-soft) 35%, transparent);
+    border-left: 3px solid var(--purple-deep);
+    padding: 14px 18px; border-radius: 0 10px 10px 0;
+    color: var(--purple-deep); font-size: 0.9rem; line-height: 1.5;
+  }
+  .error.on { display: block; }
+
+  .loader { display: none; text-align: center; padding: 48px 16px 24px; margin-top: 40px; border-top: 1px dashed var(--rule); }
+  .loader.on { display: block; }
+  .pulse {
+    width: 44px; height: 44px; margin: 0 auto 22px;
+    background: var(--green-lime); border-radius: 50%;
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%   { transform: scale(0.85); box-shadow: 0 0 0 0 color-mix(in oklab, var(--green-lime) 40%, transparent); }
+    70%  { transform: scale(1.08); box-shadow: 0 0 0 22px color-mix(in oklab, var(--green-lime) 0%, transparent); }
+    100% { transform: scale(0.85); box-shadow: 0 0 0 0 color-mix(in oklab, var(--green-lime) 0%, transparent); }
+  }
+  .loader-msg {
+    font-family: var(--f-display); font-style: italic; font-weight: 500;
+    color: var(--purple-deep); font-size: 1.08rem;
+    min-height: 1.5em; transition: opacity 0.3s ease;
+    letter-spacing: -0.01em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pulse { animation: none; }
+    .loader-msg { transition: none; }
+  }
+
+  .results { display: none; margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--rule); }
+  .results.on { display: block; }
+
+  .diagnosis {
+    background: var(--purple-tint);
+    border-left: 3px solid var(--purple-mid);
+    padding: 22px 22px 22px 26px;
+    border-radius: 0 14px 14px 0;
+    margin-bottom: 36px;
+  }
+  .diagnosis-label {
+    font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.14em; color: var(--purple-mid); margin: 0 0 10px;
+  }
+  .cat-pill {
+    display: inline-block; padding: 2px 10px; border-radius: 100px;
+    background: var(--purple-deep); color: var(--cream);
+    font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .diagnosis--hook {
+    padding: 28px 28px 28px 32px;
+    border-left-width: 4px;
+    margin-bottom: 28px;
+  }
+  @media (min-width: 600px) { .diagnosis--hook { padding: 34px 36px 34px 40px; } }
+  .diagnosis--hook .diagnosis-label { color: var(--green-lime-dk); margin-bottom: 16px; }
+  .hook-main {
+    font-family: var(--f-display); font-style: italic; font-weight: 500;
+    font-size: clamp(1.2rem, 3.8vw, 1.55rem);
+    line-height: 1.4; color: var(--purple-deep);
+    margin: 0 0 22px; letter-spacing: -0.012em;
+  }
+  .hook-main .beat { display: block; margin-bottom: 0.85em; }
+  .hook-main .beat:last-child { margin-bottom: 0; }
+
+  .copy-btn {
+    appearance: none;
+    border: 1.5px solid var(--purple-soft);
+    background: var(--paper); color: var(--purple-deep);
+    font-family: var(--f-body); font-weight: 700;
+    font-size: 0.85rem; padding: 10px 18px;
+    border-radius: 10px; cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+  .copy-btn:hover { background: var(--purple-soft); }
+  .copy-btn.copied { background: var(--green-lime); color: #FFFEF8; border-color: var(--green-lime); }
+  .copy-btn:focus-visible { outline: 2px solid var(--purple-mid); outline-offset: 2px; }
+
+  .meta-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 24px 22px; margin-bottom: 24px;
+    display: grid; gap: 20px;
+  }
+  @media (min-width: 600px) { .meta-card { padding: 28px 28px; } }
+  .type-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .type-pill {
+    display: inline-block; padding: 4px 12px; border-radius: 100px;
+    background: color-mix(in oklab, var(--green-lime) 15%, transparent);
+    color: var(--green-lime-dk);
+    font-size: 0.75rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em;
+  }
+  .meta-label {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--purple-mid); margin: 0 0 6px;
+  }
+  .meta-text { color: var(--green-deep); font-size: 0.94rem; line-height: 1.6; margin: 0; }
+  .meta-text--lead { font-size: 0.98rem; color: var(--purple-deep); }
+
+  .outro {
+    text-align: center; padding: 40px 16px 8px;
+    color: var(--purple-deep);
+    font-family: var(--f-display); font-style: italic;
+    font-size: 1.05rem; text-wrap: balance; letter-spacing: -0.01em;
+  }
+  .reset-row { text-align: center; margin-top: 16px; }
+  .reset-btn {
+    appearance: none; display: inline-block;
+    background: transparent; border: 1.5px solid var(--purple-deep);
+    color: var(--purple-deep);
+    font-family: var(--f-body); font-weight: 700;
+    font-size: 0.95rem; padding: 12px 22px; border-radius: 12px;
+    cursor: pointer; transition: background 0.15s ease, color 0.15s ease;
+  }
+  .reset-btn:hover { background: var(--purple-deep); color: var(--cream); }
+  .reset-btn:focus-visible { outline: 2px solid var(--green-lime); outline-offset: 2px; }
+
+  footer {
+    margin-top: 88px; padding-top: 32px;
+    border-top: 1px solid var(--rule); text-align: center;
+    font-size: 0.82rem; color: var(--green-deep);
+    opacity: 0.78; line-height: 1.6;
+  }
+  footer a {
+    color: var(--purple-deep); font-weight: 700;
+    text-decoration: none; border-bottom: 1px solid var(--purple-soft);
+  }
+  footer a:hover { border-bottom-color: var(--purple-deep); }
+
+  /* ===== Pop-up de correo (acceso al generador) ===== */
+  .gate{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;background:color-mix(in oklab,var(--purple-deep) 55%,transparent);backdrop-filter:blur(4px)}
+  .gate[hidden]{display:none}
+  .gate-card{width:100%;max-width:400px;background:var(--cream);border:2px solid var(--purple-deep);border-radius:20px;box-shadow:8px 8px 0 var(--green-lime);padding:26px 22px 22px;color:var(--purple-deep);font-family:var(--f-body);position:relative;animation:gateIn .35s ease-out}
+  @keyframes gateIn{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+  .gate-ico{width:52px;height:52px;border-radius:14px;background:var(--green-lime);display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:12px}
+  .gate-card h2{margin:0 0 8px;font-family:var(--f-body);font-weight:800;font-size:1.45rem;line-height:1.15;letter-spacing:-.02em}
+  .gate-card p{margin:0 0 14px;font-size:.92rem;line-height:1.5;color:var(--green-deep)}
+  .gate-note{background:var(--purple-soft);border-radius:10px;padding:10px 12px;font-size:.8rem!important;color:var(--purple-deep)!important}
+  .gate-card label{display:block;font-size:.78rem;font-weight:700;margin:0 0 4px}
+  .gate-card input[type=text],.gate-card input[type=email]{width:100%;box-sizing:border-box;height:46px;border:2px solid var(--purple-deep);border-radius:10px;padding:0 12px;font-size:16px;font-family:var(--f-body);background:#fff;color:var(--purple-deep);margin-bottom:10px}
+  .gate-card button{width:100%;height:50px;border:none;border-radius:12px;background:var(--purple-deep);color:var(--cream);font-family:var(--f-body);font-weight:800;font-size:1rem;cursor:pointer;margin-top:4px}
+  .gate-card button:disabled{opacity:.6;cursor:wait}
+  .gate-msg{min-height:1em;font-size:.82rem;font-weight:700;margin:8px 0 0!important;color:#a33!important}
+  .gate-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <div class="eyebrow-row">
+    <span class="mark" aria-hidden="true"></span>
+    <p class="eyebrow">Pao Digital</p>
+  </div>
+
+  <h1>Generador de <em>Hooks</em></h1>
+
+  <p class="lede">Pegá tu guión y tu objetivo. Yo busco <strong>la idea más interesante del guión</strong> y la empaco en un hook de 3 beats: dato específico, giro y promesa de lo que vas a ver — con la voz Pao Digital.</p>
+
+  <form id="form" novalidate>
+    <div class="field">
+      <label for="guion">Guión del video</label>
+      <span class="hint">Pegá el guión completo. Mientras más claro y completo, mejor el hook.</span>
+      <textarea id="guion" class="big" required placeholder="Durante años pensé que necesitaba tener todo listo antes de empezar a crear contenido…"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="objetivo">Objetivo del video</label>
+      <span class="hint">Decilo con tus palabras. Yo lo clasifico en visibilidad, conexión o conversión.</span>
+      <textarea id="objetivo" class="med" required placeholder="Ejemplo: quiero atraer clientes para mi programa  /  quiero más seguidores  /  quiero abrir conversación con mi comunidad"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="publico">Público o contexto <span class="optional">— opcional</span></label>
+      <span class="hint">A quién le hablás y qué debería saber de contexto.</span>
+      <textarea id="publico" class="med" placeholder="Ejemplo: mujeres 25–34 en transición laboral, mi audiencia ya me conoce, es para captar gente nueva"></textarea>
+    </div>
+
+    <button type="submit" class="cta" id="submit">Generar mi hook</button>
+    <div class="error" id="error" role="alert"></div>
+  </form>
+
+  <div class="loader" id="loader" aria-live="polite">
+    <div class="pulse" aria-hidden="true"></div>
+    <p class="loader-msg" id="loader-msg">Leyendo tu guión…</p>
+  </div>
+
+  <section class="results" id="results" aria-live="polite"></section>
+
+  <footer>
+    Hecho por Pao Digital — método de guión en una herramienta.<br>
+    <a href="https://instagram.com/paoc.digital" target="_blank" rel="noopener">@paoc.digital</a>
+  </footer>
+</main>
+
+<script>
+const form = document.getElementById('form');
+const submitBtn = document.getElementById('submit');
+const loader = document.getElementById('loader');
+const loaderMsg = document.getElementById('loader-msg');
+const results = document.getElementById('results');
+const errorBox = document.getElementById('error');
+
+const loadingMessages = [
+  'Leyendo tu guión…',
+  'Buscando la idea más específica del guión…',
+  'Aplicando el test de los 3 segundos…',
+  'Clasificando tu objetivo…',
+  'Escribiendo los 3 beats…',
+  'Abriendo el open loop…',
+  'Afinando palabra por palabra…'
+];
+let loaderIdx = 0;
+let loaderInterval = null;
+
+function startLoader() {
+  loader.classList.add('on');
+  loaderIdx = 0;
+  loaderMsg.textContent = loadingMessages[0];
+  loaderMsg.style.opacity = 1;
+  loaderInterval = setInterval(() => {
+    loaderIdx = (loaderIdx + 1) % loadingMessages.length;
+    loaderMsg.style.opacity = 0;
+    setTimeout(() => {
+      loaderMsg.textContent = loadingMessages[loaderIdx];
+      loaderMsg.style.opacity = 1;
+    }, 300);
+  }, 2200);
+}
+function stopLoader() {
+  if (loaderInterval) { clearInterval(loaderInterval); loaderInterval = null; }
+  loader.classList.remove('on');
+}
+function showError(msg) { errorBox.textContent = msg; errorBox.classList.add('on'); }
+function clearError() { errorBox.classList.remove('on'); errorBox.textContent = ''; }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function prettyCategory(cat) {
+  const map = { visibilidad: 'Visibilidad', conexion: 'Conexión', conversion: 'Conversión' };
+  return map[cat] || cat || '—';
+}
+
+function renderResults(data) {
+  const hookText = data && (typeof data.hook === 'string' ? data.hook : (data.hook && data.hook.hook));
+  if (!data || !hookText) {
+    showError('La respuesta llegó incompleta. Volvé a intentar en unos segundos.');
+    return;
+  }
+
+  const tipo = data.tipo || '';
+  const porQue = data.porQueFunciona || '';
+  const visual = data.sugerenciaVisual || '';
+  const beats = String(hookText).split(/\n\n+/).map(b => b.trim()).filter(Boolean);
+  const beatsFinal = beats.length >= 2 ? beats : String(hookText).split(/\n+/).map(b => b.trim()).filter(Boolean);
+  const beatsHtml = beatsFinal.length > 1
+    ? beatsFinal.map(b => `<span class="beat">${esc(b)}</span>`).join('')
+    : esc(hookText);
+  const hookPlainForCopy = beatsFinal.join('\n\n');
+
+  let html = `
+    <div class="diagnosis diagnosis--hook">
+      <p class="diagnosis-label">El mejor hook</p>
+      <p class="hook-main">${beatsHtml}</p>
+      <button type="button" class="copy-btn" data-copy="${esc(hookPlainForCopy)}">Copiar hook</button>
+    </div>
+
+    <div class="meta-card">
+      ${(data.categoriaObjetivo || tipo) ? `
+        <div class="type-row">
+          ${data.categoriaObjetivo ? `<span class="cat-pill">${esc(prettyCategory(data.categoriaObjetivo))}</span>` : ''}
+          ${tipo ? `<span class="type-pill">${esc(tipo)}</span>` : ''}
+        </div>` : ''}
+      ${data.explicacionCategoria ? `<p class="meta-text meta-text--lead">${esc(data.explicacionCategoria)}</p>` : ''}
+      ${data.ideaEspecifica ? `
+        <div>
+          <p class="meta-label">Idea específica del guión</p>
+          <p class="meta-text">${esc(data.ideaEspecifica)}</p>
+        </div>` : ''}
+      ${porQue ? `
+        <div>
+          <p class="meta-label">Por qué funciona</p>
+          <p class="meta-text">${esc(porQue)}</p>
+        </div>` : ''}
+      ${visual ? `
+        <div>
+          <p class="meta-label">Qué hacer en pantalla</p>
+          <p class="meta-text">${esc(visual)}</p>
+        </div>` : ''}
+    </div>
+
+    <p class="outro">${esc(data.cierre || 'El hook se prueba publicando. Si no te late, ajustá el guión y probamos otra vez.')}</p>
+    <div class="reset-row">
+      <button type="button" class="reset-btn" id="reset">Generar otro hook</button>
+    </div>
+  `;
+
+  results.innerHTML = html;
+  results.classList.add('on');
+
+  results.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy;
+      try {
+        await navigator.clipboard.writeText(text);
+        const prev = btn.textContent;
+        btn.textContent = '¡Copiado!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = prev; btn.classList.remove('copied'); }, 1800);
+      } catch {}
+    });
+  });
+
+  document.getElementById('reset').addEventListener('click', () => {
+    results.classList.remove('on');
+    results.innerHTML = '';
+    clearError();
+    document.getElementById('guion').focus();
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  requestAnimationFrame(() => {
+    results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  clearError();
+
+  const guion = document.getElementById('guion').value.trim();
+  const objetivo = document.getElementById('objetivo').value.trim();
+  const publico = document.getElementById('publico').value.trim();
+
+  if (!guion) {
+    showError('Falta el guión del video. Pegalo arriba y volvé a intentar.');
+    document.getElementById('guion').focus();
+    return;
+  }
+  if (!objetivo) {
+    showError('Falta el objetivo del video. Decilo con tus palabras.');
+    document.getElementById('objetivo').focus();
+    return;
+  }
+
+  submitBtn.disabled = true;
+  results.classList.remove('on');
+  results.innerHTML = '';
+  startLoader();
+
+  try {
+    const response = await fetch('/api/generate-hook', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ guion, objetivo, publico })
+    });
+
+    const data = await response.json();
+
+    stopLoader();
+    submitBtn.disabled = false;
+
+    if (!response.ok) {
+      showError(data.error || 'Algo falló. Probá de nuevo en un momento.');
+      return;
+    }
+
+    renderResults(data);
+  } catch (err) {
+    stopLoader();
+    submitBtn.disabled = false;
+    showError('No se pudo conectar. Revisá tu internet y volvé a intentar.');
+  }
+});
+</script>
+<!-- ===== Pop-up de correo: pide el correo antes de usar el generador ===== -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate-card" id="gate-form" novalidate>
+    <div class="gate-ico" aria-hidden="true">🪝</div>
+    <h2 id="gate-title">Antes de crear tus hooks, déjame tu correo</h2>
+    <p>Es gratis. Solo necesito saber a dónde escribirte.</p>
+    <p class="gate-note">✉️ Al continuar entras a mi <strong>newsletter</strong>: novedades del mundo digital aplicadas a <strong>MARCAS PERSONALES</strong>. Te puedes dar de baja cuando quieras.</p>
+    <label for="gate-nombre">Nombre</label>
+    <input type="text" id="gate-nombre" name="nombre" autocomplete="given-name" required>
+    <label for="gate-email">Correo</label>
+    <input type="email" id="gate-email" name="email" autocomplete="email" required>
+    <label class="gate-hp" aria-hidden="true">Sitio web<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+    <button type="submit">Entrar al generador →</button>
+    <p class="gate-msg" role="status"></p>
+  </form>
+</div>
+<script>
+(function () {
+  var KEY = 'pd_hooks_acceso';
+  var gate = document.getElementById('gate');
+  var form = document.getElementById('gate-form');
+  var btn = form.querySelector('button');
+  var msg = form.querySelector('.gate-msg');
+  var yaEntro = false;
+  try { yaEntro = localStorage.getItem(KEY) === '1'; } catch (e) {}
+  if (yaEntro) { gate.hidden = true; return; }
+  document.body.style.overflow = 'hidden';
+  setTimeout(function () { document.getElementById('gate-nombre').focus(); }, 50);
+
+  function abrir() {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
+    gate.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    msg.textContent = '';
+    var email = form.email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = 'Revisa que tu correo esté bien escrito.'; return; }
+    btn.disabled = true; btn.textContent = 'Entrando…';
+    fetch('/api/suscribir', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ lista: 'newsletter', nombre: form.nombre.value, email: email, website: form.website.value })
+    })
+      .then(function (r) { return r.json().then(function (d) { return r.ok && d.ok; }); })
+      .then(function (ok) {
+        if (ok) { abrir(); return; }
+        msg.textContent = 'Algo falló. Intenta de nuevo en un momento.';
+      })
+      .catch(function () { msg.textContent = 'Algo falló. Intenta de nuevo en un momento.'; })
+      .finally(function () { btn.disabled = false; btn.textContent = 'Entrar al generador →'; });
+  });
+})();
+</script>
+</body>
+</html>
