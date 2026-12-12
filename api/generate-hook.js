@@ -181,7 +181,7 @@ export default async function handler(req, res) {
       "\n\nResponde SOLO con el JSON pedido, sin texto adicional, sin bloques de código.";
 
     const response = await client.messages.create({
-      model: "claude-sonnet-4-5-20250929",
+      model: "claude-sonnet-5-5", 
       max_tokens: 2000,
       system: SYSTEM_PROMPT,
       messages: [{ role: "user", content: userBlock }],
